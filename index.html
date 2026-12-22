@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3b22">
+<title>Tippkick</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. Start: Mannschaften wählen -->
+<main id="start" class="seite">
+  <h1>Tippkick</h1>
+  <div class="auswahl">
+    <label>Heim <select id="wahlA"></select></label>
+    <span class="gegen">gegen</span>
+    <label>Gast <select id="wahlB"></select></label>
+  </div>
+  <p id="startHinweis" class="hinweis"></p>
+  <div class="reihe">
+    <button id="hymne">Hymne abspielen</button>
+    <button id="anpfiff" class="wichtig">Anpfiff</button>
+    <button id="zurHistorie">Historie</button>
+  </div>
+  <section class="kasten">
+    <h2>Mannschaften</h2>
+    <form id="teamForm" class="reihe">
+      <input id="teamName" maxlength="24" placeholder="Name der Mannschaft" aria-label="Name der Mannschaft" required>
+      <button>Anlegen</button>
+    </form>
+    <ul id="teamListe"></ul>
+  </section>
+</main>
+
+<!-- 2. Spiel: Anzeigentafel -->
+<main id="spiel" class="seite" hidden>
+  <small class="foto">Foto: Christopher Neundorf</small>
+  <div class="kopf"><div id="phase"></div><div id="uhr">00:00</div></div>
+  <div class="tafel">
+    <section class="team heim">
+      <h2 id="nameA"></h2>
+      <div id="toreA" class="tore">0</div>
+      <div class="reihe"><button id="minusA" class="minus">− Tor</button><button id="plusA" class="plus">+ Tor</button></div>
+    </section>
+    <section class="team gast">
+      <h2 id="nameB"></h2>
+      <div id="toreB" class="tore">0</div>
+      <div class="reihe"><button id="minusB" class="minus">− Tor</button><button id="plusB" class="plus">+ Tor</button></div>
+    </section>
+  </div>
+  <ol id="torfolge" aria-label="Letzte 10 Tore"></ol>
+  <div class="reihe steuerung">
+    <button id="stop">Stop</button>
+    <button id="halbzeit">Halbzeit</button>
+    <button id="verlaengerung" class="wichtig" hidden>Verlängerung</button>
+    <button id="abpfiff" class="rot">Abpfiff</button>
+  </div>
+</main>
+
+<!-- 3. Sieger -->
+<main id="sieger" class="seite" hidden>
+  <svg id="pokal" viewBox="0 0 200 200" role="img" aria-label="Siegerpokal">
+    <defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".4" stop-color="#ffe680"/><stop offset="1" stop-color="#c8920f"/></linearGradient></defs>
+    <path d="M52 38H22c0 38 14 58 44 62M148 38h30c0 38-14 58-44 62" fill="none" stroke="url(#gold)" stroke-width="10"/>
+    <path d="M48 22h104c0 62-14 98-52 98S48 84 48 22z" fill="url(#gold)"/>
+    <path d="M91 116h18l5 36H86z" fill="url(#gold)"/>
+    <rect x="68" y="150" width="64" height="12" rx="3" fill="url(#gold)"/>
+    <rect x="58" y="162" width="84" height="24" rx="4" fill="#4a2c12"/>
+    <path d="M100 42l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fff6cf"/>
+  </svg>
+  <p id="siegerTitel"></p>
+  <h1 id="siegerName"></h1>
+  <p id="siegerErgebnis"></p>
+  <div class="reihe">
+    <button id="siegerFertig" class="wichtig">Neues Spiel</button>
+    <button id="siegerHistorie">Historie</button>
+    <button id="abpfiffZurueck">Abpfiff zurücknehmen</button>
+  </div>
+</main>
+
+<!-- 4. Historie -->
+<main id="historie" class="seite" hidden>
+  <div class="reihe"><button id="historieZurueck">Zurück</button><h1>Historie</h1></div>
+  <label>Paarung <select id="paarung"></select></label>
+  <div id="serien"></div>
+  <details class="kasten">
+    <summary>Früheres Spiel nachtragen</summary>
+    <form id="nachtrag" class="reihe">
+      <label>Datum <input type="date" id="nDatum" required></label>
+      <label>Heim <select id="nA"></select></label>
+      <label>Tore <input type="number" id="nTa" min="0" max="99" required></label>
+      <label>Tore <input type="number" id="nTb" min="0" max="99" required></label>
+      <label>Gast <select id="nB"></select></label>
+      <button>Speichern</button>
+    </form>
+  </details>
+  <details class="kasten">
+    <summary>Datensicherung</summary>
+    <div class="reihe">
+      <button id="exportieren">Sicherung speichern</button>
+      <button id="importieren">Sicherung laden</button>
+      <input type="file" id="importDatei" accept=".json,application/json" hidden>
+    </div>
+  </details>
+</main>
+
+<dialog id="frage">
+  <p id="frageText"></p>
+  <form method="dialog" class="reihe">
+    <button id="frageNein" value="nein">Abbrechen</button>
+    <button id="frageJa" value="ja" class="wichtig">Ja</button>
+  </form>
+</dialog>
+
+<script src="toene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
